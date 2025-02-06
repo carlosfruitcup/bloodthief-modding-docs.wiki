@@ -1,0 +1,1 @@
+[Wishlist Bloodthief!](https://store.steampowered.com/app/2533600/Bloodthief/) | [Join the Bloodthief Modding Discord Server!](https://discord.gg/hpAKq35FJf) | Message me on Discord (carlosfruitcup), if you wanna contribute!
