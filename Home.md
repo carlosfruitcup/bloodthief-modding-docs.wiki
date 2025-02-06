@@ -5,4 +5,29 @@ If you have any questions, the people at the [Bloodthief Modding Discord](https:
 Also, [Wishlist Bloodthief](https://store.steampowered.com/app/2533600/Bloodthief/) (though if you're here, you probably already have)
 
 
-To get started, start off at [App/Tools Recommended/Needed](https://github.com/carlosfruitcup/bloodthief-modding-docs/wiki/Apps-Tools-recommended-needed)
+## Apps Tools recommended needed
+
+Bloodthief doesn't require a ton of tools for it to be modded, only 2 are really needed. 
+The rest are just recommendations.
+
+Tools/Apps Needed/Recommended:
+* Text Editor or VSCode with a [Godot Extension](https://marketplace.visualstudio.com/items?itemName=geequlim.godot-tools) 
+* Godot Engine 4.3 (In case of dealing with assets)
+* Bloodthief Demo 0.3.4
+* Patience (optional)
+
+## Things to note before Starting
+
+Before we get into this,
+
+Please note that Bloodthief is a still in development game and a lot things could change, for all we know the next update could make this doc useless, so keep this in mind.
+
+Also, Bloodthief uses a couple of 3rd Party addons
+
+    Input Service
+    Qodot
+    FMod
+
+And a couple of custom classes, so Godot or VSCode may throw errors at you complaining about non-existent classes or methods. Which in that case you can ignore the errors.
+
+
