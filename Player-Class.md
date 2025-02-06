@@ -33,7 +33,8 @@ signal player_dead #Once the player dies, all nodes connected to this signal wil
 var blood_reduction_rate: float #Default: 0.2
 var god_blood_reduction_rate: float #Default: 0.5
 
-var mouse_sense: float #Default 0.001
+
+var mouse_sense: float #Default 0.001, this Variable seemingly is unused. To change the Sensitivity, change 'look_sensitivity'
 var friction: float #Default 4.0
 var accel: float #Default 12.0
 
@@ -63,6 +64,102 @@ var _recently_launched_by_launchpad: bool #Default false
 var _fov_zoom_tween: Tween #Default null
 var _reverse_fov_zoom_tween: Tween #Default null
 
+var speed: float #Default 10.0
+var air_dash_speed: float #Default 70.0
+var dash_through_airborne_enemy_speed: float #Default 30.0
+var swim_speed: float #Default 5.0
+var jump_velocity: float #Default 4.5
+var sideways_lean_speed: float #Default 20
+var sideways_lean_amount: float #Default 3
+var forward_lean_amount: float #Default 1
+var forward_lean_speed: float #Default 20
+var look_sensitivity: float #Default 0.01
+var slide_multiplier: float #Default 2.0
+var bouncy_dash_enabled: bool #Default false
+var set_arm_fov: bool #Default false
+var enable_parry: bool #Default false
+
+#Seemingly Unused Variables? Begin
+var slide_state: StateMachineState
+var crouch_state: StateMachineState
+var in_air_state: StateMachineState
+var on_ground_state: StateMachineState
+var air_dash_state: StateMachineState
+var dead_state: StateMachineState
+var in_water_state: StateMachineState
+var dog_paddling_state: StateMachineState
+var wall_run_state: StateMachineState
+var free_cam_state: StateMachineState
+#Seemingly Unused Variables? End
+
+##Object References
+var mesh: MeshInstance3D
+var air_dash_component: AirDashComponent
+var item_raycaster: RayCast3D
+var water_raycaster: RayCast3D
+var water_ceiling_collision_shape: CollisionShape3D
+var water_below_head_raycaster: RayCast3D
+var water_ledge_above_head_raycaster: RayCast3D
+var water_ledge_raycaster: RayCast3D
+var pivot: Node3D
+var original_pivot_position: Vector3
+var player_model: PlayerModel
+var player_model_target: Node3D
+var wall_jump_timer: Timer
+var jump_cooldown_timer: Timer
+var main_collider: CollisionShape3D
+var dash_collider: CollisionShape3D
+var crouch_collider: CollisionShape3D
+var hurt_and_collide_component: HurtAndCollideComponent
+var hurt_collider: CollisionShape3D
+var hurt_crouch_collider: CollisionShape3D
+var blue_filter: ColorRect
+var powerup_filter: ColorRect
+var damage_filter: RectFlasher
+var pick_up_filter: RectFlasher
+var white_filter: RectFlasher
+var restart_filter: RectFlasher
+var player_health_ui: PlayerHealthUI
+var air_dash_cross_hair: AirDashCrossHair
+var heart_beat_player: HeartBeatPlayer
+var trauma_camera_shaker: CameraShaker
+var slide_camera_shaker: CameraShaker
+var mega_camera_shaker: CameraShaker
+var arrow_target: Node3D
+var state_machine: StateMachine
+var sword_collider: CollisionShape3D
+var left_wall_shape_cast: ShapeCast3D
+var left_wall_ray: RayCast3D
+var right_wall_shape_cast: ShapeCast3D
+var right_wall_ray: RayCast3D
+var close_to_ground_ray_cast: RayCast3D
+var stick_to_ground_moveable_ray_cast: RayCast3D
+var camera: Camera3D
+var sword_camera: Camera3D
+var ceiling_shape_cast: ShapeCast3D
+var ledge_climb_ceiling_shape_cast: ShapeCast3D
+var on_ground_ray: RayCast3D
+var parry_box: CollisionShape3D
+var parry_area: PlayerParryArea
+var arrow_parry_reflect_ray: RayCast3D
+var parry_cooldown_timer: Timer
+var ledge_climb_component: LedgeClimbComponent
+var un_crouch_shape_cast: ShapeCast3D
+var pause_screen_control: PauseScreen
+var ground_pound_lines: GroundPoundLines
+var ground_pound_impact_rings: GroundPoundImpactRings
+var ground_pound_component: GroundPoundComponent
+var powerup_component: PowerupComponent
+var speed_lines: ColorRect
+var hand_crossbow: HandCrossbow
+var explosive_air_dash_component: ExplosiveAirDashComponent
+var toast_controller: ToastController
+var crossbow: Node3D
+var dither_effect: ColorRect
+var artifact_hud: ArtifactHud
+var launch_timer: Timer
+
+
 var _aim_allowed: bool #Default false
 
 #Emits a Signal when value is changed
@@ -70,6 +167,70 @@ var arrow_count: int #Default 0
 
 const MAX_BLOOD: float = 6.0
 const MAX_GOD_BLOOD: float = 6.0
+
+#Stores the last time the Player gained Blood as Unix time
+var _last_blood_gain_time : float #Default 0.0
+
+#When the value is changed, sets '_last_blood_gain_time' to the current time and emits a signal when changed
+var blood_amount: float #Default: 0.0
+
+var god_blood_amount: float #Default 0.0
+
+var _player_model_target_transform_prev: Transform3D
+var _player_model_target_transform_current: Transform3D
+var _should_update_player_model_transform: bool #Default false
+var _player_model_target_position_y: float #Default 0.0
+
+
+var is_face_underwater: bool #Default false
+var is_body_underwater: bool #Default false
+
+var is_ready: bool #Default false
+var is_dead: bool #Default false
+var equipped_item: Item #Default null
+
+var queued_item: Item #Default null
+var item_bag: Array #Default []
+var equipped_item_bag_index: int #Default -1
+var player_base_fov: float #Default 0.0
+
+var gravity: float #Grabs the default gravity using ProjectSettings.get_setting()
+var velocity_y: float #Default 0.0
+var just_vaulted: bool #Default false
+
+var is_crouching: bool #Default false
+
+var attack_button_just_pressed: bool #Default false
+var parry_button_just_pressed: bool #Default false
+var jump_button_just_pressed: bool #Default false
+var jump_button_is_pressed: bool #Default false
+var jump_button_just_released: bool #Default false
+var wall_jump_button_just_pressed: bool #Default false
+var wall_jump_button_is_pressed: bool #Default false
+var wall_jump_button_just_released: bool #Default false
+var air_dash_button_just_pressed: bool #Default false
+
+var current_state_name: String #Default ""
+
+var is_slide_powerup_active: bool #Default false
+var is_unlimited_blood_powerup_active: bool #Default false
+var is_super_speed_powerup_active: bool #Default false
+var is_exploding_air_dash_powerup_active: bool #Default false
+
+var is_sliding_input_pressed: bool #Default false
+var is_sliding: bool #Default false
+
+var on_ground_this_frame: bool #Default false
+var on_ground_last_frame: bool #Default false
+var snapped_last_frame: bool #Default false
+var snapped_this_frame: bool #Default false
+var is_airdashing: bool #Default false
+
+var end_powerup_timer: Timer #Default null
+
+var can_parry: bool #Default true
+
+var latest_step_check_result: StepCheckResult #Default null
 
 func process_input_interact() -> void: #Checks if the Interact key is pressed and interacts with the Object infront of the player (e.g., Pulling a Lever)
 
