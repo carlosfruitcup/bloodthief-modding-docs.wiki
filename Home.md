@@ -1,4 +1,4 @@
-Welcome to the very unofficial Bloodthief Modding Docs for Bloodthief Demo v0.3.5!
+Welcome to the very unofficial Bloodthief Modding Docs for the Bloodthief Demo!
 
 If you have any questions, the people at the [Bloodthief Modding Discord](https://discord.gg/hpAKq35FJf) can help!
 
@@ -11,9 +11,9 @@ Bloodthief doesn't require a ton of tools for it to be modded, only 2 are really
 But some basic knowledge on Godot 4.x is needed.
 
 Needed/Recommended:
-* Text Editor or VSCode with a [Godot Extension](https://marketplace.visualstudio.com/items?itemName=geequlim.godot-tools) 
+* Text Editor or [VSCodium](https://vscodium.com) with a [Godot Extension](https://marketplace.visualstudio.com/items?itemName=geequlim.godot-tools) 
 * Godot Engine 4.3 (In case of dealing with assets)
-* Bloodthief Demo 0.3.5
+* Bloodthief Demo (any version)
 * Patience (optional)
 * Knowledge on Godot 4.x
 
@@ -26,12 +26,12 @@ Please note that Bloodthief is a still in development game and a lot things coul
 Also, Bloodthief uses a couple of 3rd Party addons (Main ones we'll most likely be using listed)
 
     Input Service
-    Qodot
+    func_godot
     FMod
     Console
     Godot-Stairs (Unsure if this is used.)
 
 
-And a couple of custom classes, so Godot or VSCode may throw errors at you complaining about non-existent classes or methods. Which in that case you can ignore the errors.
+And a couple of custom classes, so Godot or VSCodium may throw errors at you complaining about non-existent classes or methods. Which in that case you can ignore the errors.
 
 
