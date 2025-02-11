@@ -168,3 +168,14 @@ func get_active_bonus() -> ArtifactBonusModel.ArtifactBonusType: #Returns Artifa
 func get_game_completion_data() -> GameCompletionData: #Returns CompletionData
 func get_current_level_completion_data() -> LevelCompletionData: #Returns the current Level's LevelCompletionData
 ```
+
+### GameLoop/Timer Functions
+
+```GDScript
+func _physic_process(delta: float) -> void: #Updates 
+func invoke_periodically(parent: Node, function: Callable, period: float) -> Timer: #Creates a timer that calls a function every x seconds set by period.
+func invoke_later(parent: Node, function: Callable, seconds_from_now: float) -> Timer: #Creates a timer that calls a function after the amount of x seconds set by period
+func invoke_later_with_random_jitter(parent: Node, function: Callable, range_min: float, range_max: float) -> Timer: #Returns invoke_later with a timer range
+func increment_time(delta: float) -> void: #Adds to 'time' with delta
+func reset_game_time() -> void: #Resets game time
+```
