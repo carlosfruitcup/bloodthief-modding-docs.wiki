@@ -16,6 +16,7 @@ Needed/Recommended:
 * Bloodthief Demo (any version)
 * Patience (optional)
 * Knowledge on Godot 4.x
+* [Olvior's Mod Loader](https://github.com/olvior/bloodthief-mod-loader)
 
 ## Things to note before Starting
 
