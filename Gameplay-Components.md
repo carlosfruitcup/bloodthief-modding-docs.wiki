@@ -93,7 +93,7 @@ func knock_up(attack: Attack) -> void:  #Emits 'knocked_up' signal.
 
 #### Static
 
-```
+```GDScript
 static func _blocked() -> HitResult: #Creates and Returns a new HitResult with 'was_blocked' to true
 static func _immune() -> HitResult: #Creates and Returns a new HitResult with 'was_ignored_due_to_immunity' to true
 static func _default(killed_me : bool) -> HitResult: #Creates and Returns a new HitResult with 'killed_target' to true
