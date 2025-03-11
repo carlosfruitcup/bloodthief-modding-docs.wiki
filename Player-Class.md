@@ -83,7 +83,7 @@ var snapped_this_frame: bool #Default false
 var is_airdashing: bool #Default false
 
 #Indicates if the Player was on the floor the previous frame/tick.
-var grounded_perv: bool #Default true
+var grounded_prev: bool #Default true
 
 #Indicates if the Player is currently on the floor.
 var on_floor: bool #Default true
