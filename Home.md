@@ -12,7 +12,7 @@ But some basic knowledge on Godot 4.x is needed.
 
 Needed/Recommended:
 * Text Editor or [VSCodium](https://vscodium.com) with a [Godot Extension](https://marketplace.visualstudio.com/items?itemName=geequlim.godot-tools) 
-* Godot Engine 4.3 (In case of dealing with assets)
+* Godot Engine 4.4 (In case of dealing with assets)
 * Bloodthief Demo (any version)
 * Patience (optional)
 * Knowledge on Godot 4.x
