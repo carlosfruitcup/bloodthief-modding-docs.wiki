@@ -52,30 +52,42 @@ func init():
 	}
 ```
 
-### Types of settings
+### Types of settings:
 
+#### SETTING_FLOAT
 ```gdscript
-
 Setting.SETTING_FLOAT
 # Creates a slider with 0.01 precision for a decimal number 
 # parameters: name, type, default value, vector2 with range for the slider
 Setting.new("Blood Amount", Setting.SETTING_FLOAT, 6, number_range = Vector2(0, 6))
+```
 
+#### SETTING_INT
+```gdscript
 Setting.SETTING_INT
 # Creates a slider with 1 precision for an integer
 # parameters: name, type, default value, vector2 with range for the slider
 Setting.new("Blood Amount", Setting.SETTING_INT, 3, number_range = Vector2(0, 6))
+```
 
+#### SETTING_BOOL
+```gdscript
 Setting.SETTING_BOOL
 # Creates a checkbox that you can toggle
 # parameters: name, type, default value
 Setting.new("Toggle mod", Setting.SETTING_BOOL, true)
+```
 
+#### SETTING_TEXT_INPUT
+```gdscript
 Setting.SETTING_TEXT_INPUT
 # Creates a text input box to write a string
 # parameters: name, type, default value
 Setting.new("File path", Setting.SETTING_TEXT_INPUT, "user://mods/blood/settings.json")
+```
 
+#### SETTING_BUTTON
+```gdscript
 Setting.SETTING_BUTTON
 # Creates a button that when clicked, calls a function
 # parameters: name, type, function to call
