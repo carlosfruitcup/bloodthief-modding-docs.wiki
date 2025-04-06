@@ -34,5 +34,5 @@ Also, Bloodthief uses a couple of 3rd Party/Custom addons/services (Main ones we
 
 And a couple of custom classes, so Godot or VSCodium may throw errors at you complaining about non-existent classes or methods. Which in that case you can ignore the errors.
 
-Now that's over with, head over to the [ModNode](https://github.com/carlosfruitcup/bloodthief-modding-docs/wiki/ModNode) Page to get started.
+Now that's over with, check out the [ModNode](https://github.com/carlosfruitcup/bloodthief-modding-docs/wiki/ModNode) and [Override](https://github.com/carlosfruitcup/bloodthief-modding-docs/wiki/Overrides) Page to get started.
 
